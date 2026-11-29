@@ -15,6 +15,7 @@ import transfermkt from '../assets/transfermkt.webp'
 
 // ── Imágenes del jugador ──────────────────────────────
 import playerImg from '../assets/perfil1.webp'
+import playerImg2 from '../assets/perfil2.webp'
 import fondoContact from '../assets/fondoContact.webp'
 
 // ── Portada del video ─────────────────────────────────
@@ -53,6 +54,7 @@ export const playerData = {
   currentClub: 'C.A Platense',
   logoCurrentClub: platense,
   image: playerImg,
+  image2: playerImg2,
   imageContact: fondoContact,
 
   // Barras técnicas (0-100)

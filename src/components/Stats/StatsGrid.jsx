@@ -7,12 +7,6 @@ import { playerData } from '../../data/playerData'
 
 gsap.registerPlugin(ScrollTrigger)
 
-// Estadísticas · Grilla (opción 8 del rediseño, kit oscuro).
-// Arriba: la tarjeta grande con el recorte y el número fuerte de la temporada
-// (los goles), y el resto en tarjetas: minutos a lo ancho y la valoración en
-// marrón. Abajo: el perfil con el dorsal en contorno y los atributos en radar.
-// Los números llegan de API-Football (seasonTiles) y cambian según el puesto,
-// así que la grilla se acomoda a la cantidad que haya.
 
 const BORDER = 'rgba(245,240,232,0.16)'
 const CARD_BG = '#0F141C'
@@ -149,10 +143,10 @@ function ProfileCard() {
       <Text
         aria-hidden="true"
         position="absolute"
-        right="4%"
-        bottom={{ base: '-12%', md: '-18%' }}
+        right="-2%"
+        bottom={{ base: '-12%', md: '-28%' }}
         fontFamily="heading"
-        fontSize={{ base: '200px', md: '260px', xl: '360px' }}
+        fontSize={{ base: '200px', md: '260px', xl: '460px' }}
         lineHeight={0.8}
         color="transparent"
         pointerEvents="none"
@@ -292,10 +286,10 @@ export default function StatsGrid({ tiles }) {
         >
           <BigNumber value={hero.value} position="relative" zIndex={1} fontSize={{ base: '150px', md: '180px', xl: '220px' }} color="brand.amber" />
           <Image
-            src={playerData.image}
+            src={playerData.image2}
             alt={`${playerData.name} ${playerData.fullName} con la camiseta de Platense`}
             position="absolute"
-            right={{ base: '-2%', lg: '-4%' }}
+            right={{ base: '-2%', lg: '0%' }}
             bottom={0}
             h={{ base: '94%', lg: '96%' }}
             w="auto"
@@ -303,8 +297,8 @@ export default function StatsGrid({ tiles }) {
             filter="drop-shadow(0 20px 40px rgba(0,0,0,0.8))"
             loading="lazy"
           />
-          <Text position="relative" zIndex={2} maxW="13ch" fontFamily="condensed" fontWeight={700} fontSize={{ base: '16px', md: '19px' }} lineHeight={1.2} color="brand.bone">
-            {hero.label} en la temporada
+          <Text position="relative" zIndex={2} maxW="13ch" fontFamily="condensed" fontWeight={700} fontSize={{ base: '16px', md: '30px' }} letterSpacing="0.09em" textTransform="uppercase" color="brand.bone">
+            {hero.label}
           </Text>
         </Card>
         {rest.map((t) => (

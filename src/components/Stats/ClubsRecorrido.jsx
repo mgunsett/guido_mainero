@@ -11,17 +11,17 @@ gsap.registerPlugin(ScrollTrigger)
 // Clubes · Recorrido (opción 8 del rediseño, kit oscuro).
 // La trayectoria en un encuadre grande: del club actual (izquierda) al debut
 // (derecha). Cada escudo es una parada sobre una línea dorada y tiene una
-// tarjeta alta con los años, el nombre, el país, el vínculo, los títulos y el
+// tarjeta compacta con los años, el nombre, el país, el vínculo, los títulos y el
 // escudo gigante de fondo (club.ghost si el escudo necesita una versión aparte).
-// Se recorre con flechas, arrastrando o deslizando; la regla de abajo marca los años.
+// Se recorre con flechas, arrastrando o deslizando.
 
-const GAP = 28
+const GAP = 20
 const firstYear = (years = '') => parseInt(String(years).match(/\d{4}/)?.[0], 10)
 const country = (c = '') => c.replace(/^liga\s+/i, '')
 
 function CupIcon() {
   return (
-    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
       <path d="M7 4h10v5a5 5 0 01-10 0z" />
       <path d="M7 6H4v1a3 3 0 003 3M17 6h3v1a3 3 0 01-3 3M12 14v4M8 20h8" />
     </svg>
@@ -36,7 +36,7 @@ function Stop({ club, current }) {
       data-stop
       position="relative"
       flex="none"
-      w={{ base: 'min(80vw, 320px)', md: 'clamp(300px, 26vw, 380px)' }}
+      w={{ base: 'min(72vw, 260px)', md: 'clamp(230px, 19vw, 290px)' }}
       display="flex"
       flexDirection="column"
       alignItems="center"
@@ -54,8 +54,8 @@ function Stop({ club, current }) {
         data-node
         position="relative"
         zIndex={1}
-        w={{ base: '92px', md: '112px' }}
-        h={{ base: '92px', md: '112px' }}
+        w={{ base: '72px', md: '84px' }}
+        h={{ base: '72px', md: '84px' }}
         borderRadius="full"
         align="center"
         justify="center"
@@ -64,8 +64,8 @@ function Stop({ club, current }) {
         borderColor={current ? 'brand.amber' : 'rgba(156,117,90,0.45)'}
         boxShadow={
           current
-            ? '0 0 0 10px #080C12, 0 0 0 11px rgba(201,168,76,0.3), 0 0 40px rgba(201,168,76,0.25)'
-            : '0 0 0 10px #080C12, 0 10px 24px rgba(0,0,0,0.5)'
+            ? '0 0 0 6px #080C12, 0 0 0 7px rgba(201,168,76,0.3), 0 0 24px rgba(201,168,76,0.25)'
+            : '0 0 0 6px #080C12, 0 8px 18px rgba(0,0,0,0.5)'
         }
         transition="transform .4s cubic-bezier(0.23,1,0.32,1), border-color .3s"
       >
@@ -76,19 +76,19 @@ function Stop({ club, current }) {
       <Box
         data-card
         position="relative"
-        mt="28px"
+        mt="20px"
         w="100%"
-        minH={{ base: '320px', md: '360px' }}
-        borderRadius="18px"
+        minH={{ base: '240px', md: '260px' }}
+        borderRadius="14px"
         border="1px solid"
         borderColor={current ? 'rgba(201,168,76,0.4)' : 'rgba(245,240,232,0.12)'}
         bg={current ? 'linear-gradient(180deg,#1c1913,#0f1117 70%)' : 'linear-gradient(180deg,#121822,#0d1219)'}
-        p={{ base: '24px 22px', md: '30px 28px' }}
+        p={{ base: '18px', md: '22px' }}
         overflow="hidden"
         display="flex"
         flexDirection="column"
         transition="transform .4s cubic-bezier(0.23,1,0.32,1), border-color .3s"
-        sx={{ '&::before': { content: '""', position: 'absolute', left: '50%', top: '-29px', w: '1px', h: '28px', bg: 'rgba(245,240,232,0.15)' } }}
+        sx={{ '&::before': { content: '""', position: 'absolute', left: '50%', top: '-21px', w: '1px', h: '20px', bg: 'rgba(245,240,232,0.15)' } }}
       >
         <Image
           data-ghost
@@ -105,13 +105,13 @@ function Stop({ club, current }) {
           draggable={false}
           transition="opacity .4s, transform .6s cubic-bezier(0.23,1,0.32,1)"
         />
-        <Text position="relative" fontFamily="heading" fontSize={{ base: '40px', md: 'clamp(40px, 3.4vw, 54px)' }} lineHeight={0.9} letterSpacing="0.01em" color={current ? 'brand.amber' : 'brand.brown'}>
+        <Text position="relative" fontFamily="heading" fontSize={{ base: '30px', md: 'clamp(30px, 2.4vw, 38px)' }} lineHeight={0.9} letterSpacing="0.01em" color={current ? 'brand.amber' : 'brand.brown'}>
           {club.years}
         </Text>
-        <Text as="h3" position="relative" mt="14px" fontFamily="heading" fontSize={{ base: '32px', md: 'clamp(32px, 2.6vw, 42px)' }} lineHeight={0.95} letterSpacing="0.01em" color="brand.bone">
+        <Text as="h3" position="relative" mt="10px" fontFamily="heading" fontSize={{ base: '24px', md: 'clamp(24px, 1.9vw, 30px)' }} lineHeight={0.95} letterSpacing="0.01em" color="brand.bone">
           {club.name}
         </Text>
-        <Flex position="relative" wrap="wrap" gap={2} mt="18px">
+        <Flex position="relative" wrap="wrap" gap={1.5} mt="14px">
           {current && (
             <Text fontFamily="condensed" fontWeight={700} fontSize="12px" letterSpacing="0.18em" textTransform="uppercase" px="10px" py="6px" borderRadius="full" bg="brand.amber" color="brand.dark">
               Actual
@@ -138,13 +138,13 @@ function Stop({ club, current }) {
           ))}
         </Flex>
         {club.titles?.length > 0 && (
-          <Flex position="relative" mt="auto" pt="22px" borderTop="1px solid rgba(245,240,232,0.1)" align="center" gap={3} color="brand.amber">
+          <Flex position="relative" mt="auto" pt="16px" borderTop="1px solid rgba(245,240,232,0.1)" align="center" gap={3} color="brand.amber">
             <CupIcon />
             <Box>
               <Text fontFamily="condensed" fontWeight={700} fontSize="12px" letterSpacing="0.22em" textTransform="uppercase" color="brand.amber">
                 Campeón
               </Text>
-              <Text fontFamily="condensed" fontWeight={600} fontSize="18px" letterSpacing="0.04em" color="brand.bone">
+              <Text fontFamily="condensed" fontWeight={600} fontSize="15px" letterSpacing="0.04em" color="brand.bone">
                 {club.titles.join(' · ')}
               </Text>
             </Box>
@@ -160,9 +160,6 @@ export default function ClubsRecorrido() {
   const railRef = useRef(null)
   const rowRef = useRef(null)
   const [edges, setEdges] = useState({ left: false, right: true })
-  const [bar, setBar] = useState({ w: 30, x: 0 })
-  const [ticks, setTicks] = useState([])
-  const [rowW, setRowW] = useState(0)
 
   const countries = new Set(clubs.map((c) => country(c.country))).size
   const titles = clubs.reduce((a, c) => a + (c.titles?.length || 0), 0)
@@ -172,27 +169,16 @@ export default function ClubsRecorrido() {
     const el = railRef.current
     if (!el) return
     const max = el.scrollWidth - el.clientWidth
-    const f = max > 0 ? el.scrollLeft / max : 0
-    const w = el.clientWidth / el.scrollWidth
     setEdges({ left: el.scrollLeft > 4, right: el.scrollLeft < max - 4 })
-    setBar({ w: w * 100, x: f * (1 / w - 1) * 100 })
   }, [])
 
-  // Regla de años: un año debajo de cada parada
-  const measure = useCallback(() => {
-    const stops = rowRef.current?.querySelectorAll('[data-stop]') || []
-    setRowW(rowRef.current?.scrollWidth || 0)
-    setTicks([...stops].map((s, i) => ({ left: s.offsetLeft + s.offsetWidth / 2, year: firstYear(clubs[i].years) })))
-    update()
-  }, [clubs, update])
-
-  useLayoutEffect(() => { measure() }, [measure])
+  useLayoutEffect(() => { update() }, [update])
 
   useEffect(() => {
     const el = railRef.current
     if (!el) return
     el.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', measure)
+    window.addEventListener('resize', update)
     // Arrastrar con el mouse (en touch el scroll es nativo)
     let down = false; let x0 = 0; let s0 = 0; let moved = false
     const onDown = (e) => { if (e.pointerType !== 'mouse') return; down = true; moved = false; x0 = e.clientX; s0 = el.scrollLeft }
@@ -209,13 +195,13 @@ export default function ClubsRecorrido() {
     el.addEventListener('click', onClick, true)
     return () => {
       el.removeEventListener('scroll', update)
-      window.removeEventListener('resize', measure)
+      window.removeEventListener('resize', update)
       el.removeEventListener('pointerdown', onDown)
       window.removeEventListener('pointermove', onMove)
       window.removeEventListener('pointerup', onUp)
       el.removeEventListener('click', onClick, true)
     }
-  }, [update, measure])
+  }, [update])
 
   // Entrada: la línea se dibuja y las paradas suben en orden
   useEffect(() => {
@@ -244,14 +230,14 @@ export default function ClubsRecorrido() {
   ]
 
   return (
-    <Box id="clubes" mt={{ base: 20, md: 28 }}>
+    <Box id="clubes" mt={{ base: 16, md: 20 }}>
       {/* Encabezado: título, totales y flechas */}
-      <Flex direction={{ base: 'column', md: 'row' }} justify="space-between" align={{ base: 'flex-start', md: 'flex-end' }} gap={{ base: 6, md: 6 }} mb={{ base: 7, md: 10 }}>
+      <Flex direction={{ base: 'column', md: 'row' }} justify="space-between" align={{ base: 'flex-start', md: 'flex-end' }} gap={{ base: 6, md: 6 }} mb={{ base: 5, md: 6 }}>
         <Box>
           <Text fontFamily="condensed" fontSize="11px" letterSpacing="0.36em" textTransform="uppercase" color="brand.brown" mb={3}>
             Trayectoria · {clubs.length} clubes
           </Text>
-          <Text fontFamily="heading" fontSize={{ base: '5xl', md: '7xl' }} lineHeight={0.95} letterSpacing="0.01em">
+          <Text fontFamily="heading" fontSize={{ base: '5xl', md: '6xl' }} lineHeight={0.95} letterSpacing="0.01em">
             CLU<Box as="span" color="brand.brown">BES</Box>
           </Text>
         </Box>
@@ -259,10 +245,10 @@ export default function ClubsRecorrido() {
           <Flex gap={{ base: 4, md: 7 }}>
             {summary.map(([n, l, gold]) => (
               <Box key={l}>
-                <Text fontFamily="heading" fontSize={{ base: '34px', md: '44px' }} lineHeight={0.9} color={gold ? 'brand.amber' : 'brand.bone'} mb={1}>
+                <Text fontFamily="heading" fontSize={{ base: '30px', md: '36px' }} lineHeight={0.9} color={gold ? 'brand.amber' : 'brand.bone'} mb={1}>
                   {n}
                 </Text>
-                <Text fontFamily="condensed" fontWeight={700} fontSize={{ base: '11px', md: '13px' }} letterSpacing="0.2em" textTransform="uppercase" color="brand.gray">
+                <Text fontFamily="condensed" fontWeight={700} fontSize={{ base: '10px', md: '11px' }} letterSpacing="0.2em" textTransform="uppercase" color="brand.gray">
                   {l}
                 </Text>
               </Box>
@@ -280,8 +266,8 @@ export default function ClubsRecorrido() {
                 aria-label={label}
                 onClick={() => scrollStep(dir)}
                 disabled={!on}
-                w={{ base: '46px', md: '52px' }}
-                h={{ base: '46px', md: '52px' }}
+                w={{ base: '42px', md: '46px' }}
+                h={{ base: '42px', md: '46px' }}
                 borderRadius="full"
                 border="1px solid rgba(245,240,232,0.2)"
                 display="grid"
@@ -310,27 +296,14 @@ export default function ClubsRecorrido() {
         cursor="grab"
         sx={{ scrollSnapType: 'x mandatory', scrollPaddingInline: { base: '24px', md: '48px', lg: '80px' } }}
       >
-        <Flex ref={rowRef} position="relative" gap={`${GAP}px`} w="max-content" pb="10px">
-          <Box position="absolute" left={0} right={0} top={{ base: '46px', md: '56px' }} h="2px" bg="rgba(245,240,232,0.12)">
+        <Flex ref={rowRef} position="relative" gap={`${GAP}px`} w="max-content" pt="20px" pb="10px">
+          <Box position="absolute" left={0} right={0} top={{ base: '55px', md: '61px' }} h="2px" bg="rgba(245,240,232,0.12)">
             <Box data-line position="absolute" inset={0} bg="linear-gradient(90deg, #C9A84C 0%, #9c755a 100%)" />
           </Box>
           {clubs.map((club, i) => (
             <Stop key={`${club.name}-${club.years}`} club={club} current={i === 0} />
           ))}
         </Flex>
-        <Box display={{ base: 'none', md: 'block' }} position="relative" mt="34px" h="44px" w={rowW ? `${rowW}px` : 'auto'}>
-          {ticks.map((t, i) => (
-            <Flex key={i} position="absolute" top={0} left={`${t.left}px`} transform="translateX(-50%)" direction="column" align="center" fontFamily="condensed" fontWeight={700} fontSize="12px" letterSpacing="0.14em" color="brand.gray">
-              <Box w="1px" h="10px" bg="rgba(245,240,232,0.2)" mb="6px" />
-              {t.year}
-            </Flex>
-          ))}
-        </Box>
-      </Box>
-
-      {/* Avance del carril */}
-      <Box h="2px" borderRadius="2px" bg="rgba(245,240,232,0.1)" mt="6px" overflow="hidden">
-        <Box h="100%" w={`${bar.w}%`} bg="brand.bone" transform={`translateX(${bar.x}%)`} transition="transform .15s linear" />
       </Box>
     </Box>
   )
