@@ -2,11 +2,8 @@ import { useRef, useEffect, useState, useCallback } from 'react'
 import {
   Box,
   Flex,
-  Grid,
-  GridItem,
   Text,
   Image,
-  SimpleGrid,
   VStack,
   IconButton,
 } from '@chakra-ui/react'
@@ -18,138 +15,9 @@ import { playerData } from '../../data/playerData'
 import useSeasonStats from '../../hooks/useSeasonStats'
 import { seasonTiles, seasonTitle } from '../../lib/seasonTiles'
 import SectionHeading from '../UI/SectionHeading'
+import StatsGrid from './StatsGrid'
 
 gsap.registerPlugin(ScrollTrigger)
-
-const BIO = [
-  { label: 'Edad', key: 'age' },
-  { label: 'Altura', key: 'height' },
-  { label: 'Peso', key: 'weight' },
-  { label: 'Pie', key: 'foot' },
-  { label: 'Nacimiento', key: 'birthDate' },
-  { label: 'Lugar', key: 'birthPlace' },
-]
-
-function StatBar({ label, value }) {
-  const fillRef = useRef(null)
-  const numRef = useRef(null)
-
-  useEffect(() => {
-    const el = fillRef.current
-    if (!el) return
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        el,
-        { width: '0%' },
-        {
-          width: `${value}%`,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 90%',
-            end: 'top 100%',
-            scrub: 0.6,
-          },
-        }
-      )
-      gsap.fromTo(
-        numRef.current,
-        { textContent: 0 },
-        {
-          textContent: value,
-          snap: { textContent: 1 },
-          ease: 'none',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 90%',
-            end: 'top 100%',
-            scrub: 0.6,
-          },
-        }
-      )
-    })
-    return () => ctx.revert()
-  }, [value])
-
-  return (
-    <Box>
-      <Flex justify="space-between" align="baseline" mb={2}>
-        <Text
-          fontFamily="condensed"
-          fontSize="11px"
-          letterSpacing="0.18em"
-          textTransform="uppercase"
-          color="whiteAlpha.800"
-        >
-          {label}
-        </Text>
-        <Text fontFamily="heading" fontSize="xl" color="brand.brown">
-          <span ref={numRef}>0</span>
-        </Text>
-      </Flex>
-      <Box h="3px" bg="whiteAlpha.100" overflow="hidden">
-        <Box
-          ref={fillRef}
-          h="100%"
-          w="0%"
-          bgGradient="linear(to-r, brand.brownDark, brand.brownLight)"
-        />
-      </Box>
-    </Box>
-  )
-}
-
-function SeasonCard({ label, value }) {
-  const ref = useRef(null)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        el,
-        { y: 30, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: el, start: 'top 92%' },
-        }
-      )
-    })
-    return () => ctx.revert()
-  }, [])
-
-  return (
-    <Box
-      ref={ref}
-      bg="rgba(255,255,255,0.02)"
-      border="1px solid"
-      borderColor="whiteAlpha.100"
-      p={{ base: 4, md: 5 }}
-      transition="all 0.3s ease"
-      _hover={{
-        transform: 'translateY(-3px)!important',
-        borderColor: 'rgba(156,117,90,0.5)',
-        
-      }}
-    >
-      <Text fontFamily="heading" fontSize={{ base: '4xl', md: '5xl' }} lineHeight={1}>
-        {value}
-      </Text>
-      <Text
-        fontFamily="condensed"
-        fontSize="10px"
-        letterSpacing="0.2em"
-        textTransform="uppercase"
-        color="whiteAlpha.600"
-        mt={1}
-      >
-        {label}
-      </Text>
-    </Box>
-  )
-}
 
 function ClubCard({ club, isFirst, isLast }) {
   return (
@@ -482,112 +350,17 @@ export function StatsSection() {
       <Box position="relative" zIndex={1}>
         <SectionHeading eyebrow="Ficha Técnica" title="ESTADIS" accent="TICAS" />
 
-        <Grid
-          templateColumns={{ base: '1fr', lg: '1fr 1.1fr 1fr' }}
-          gap={{ base: 10, lg: 12 }}
+        <Text
+          fontFamily="condensed"
+          fontSize="11px"
+          letterSpacing="0.28em"
+          textTransform="uppercase"
+          color="whiteAlpha.600"
+          mb={5}
         >
-          {/* Bio card */}
-          <GridItem>
-            <Text
-                fontFamily="condensed"
-                fontSize="11px"
-                letterSpacing="0.28em"
-                textTransform="uppercase"
-                color="whiteAlpha.600"
-                mb={5}
-              >
-                Datos personales
-              </Text>
-            <Box
-              bg="rgba(255,255,255,0.02)"
-              border="1px solid"
-              borderColor="whiteAlpha.100"
-              p={{ base: 5, md: 6 }}
-              h="91%"
-              position="relative"
-              sx={{
-                '&::before': {
-                  content: '""',
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  width: '36px',
-                  height: '3px',
-                  bg: 'brand.brown',
-                },
-              }}
-            >
-              <VStack align="stretch" spacing={4}>
-                {BIO.map((row) => (
-                  <Flex
-                    key={row.key}
-                    justify="space-between"
-                    align="center"
-                    borderBottom="1px solid"
-                    borderColor="whiteAlpha.50"
-                    pb={3}
-                    transition="all 0.3s ease"
-                    _hover={{ 
-                      borderColor: 'rgba(156,117,90,0.5)',
-                      transform: 'translateY(-2px)',
-                    }}
-                  >
-                    <Text
-                      fontFamily="condensed"
-                      fontSize="11px"
-                      letterSpacing="0.18em"
-                      textTransform="uppercase"
-                      color="whiteAlpha.600"
-                    >
-                      {row.label}
-                    </Text>
-                    <Text fontFamily="body" fontSize="sm" fontWeight={500}>
-                      {playerData[row.key]}
-                    </Text>
-                  </Flex>
-                ))}
-              </VStack>
-            </Box>
-          </GridItem>
-
-          {/* Season stats 2x3 */}
-          <GridItem>
-            <Text
-              fontFamily="condensed"
-              fontSize="11px"
-              letterSpacing="0.28em"
-              textTransform="uppercase"
-              color="whiteAlpha.600"
-              mb={5}
-            >
-              {seasonTitle(season, "Temporada '25 / '26")}
-            </Text>
-            <SimpleGrid columns={2} spacing={4}>
-              {seasonItems.map((s, i) => (
-                <SeasonCard key={i} label={s.label} value={s.value} />
-              ))}
-            </SimpleGrid>
-          </GridItem>
-
-          {/* Barras técnicas */}
-          <GridItem>
-            <Text
-              fontFamily="condensed"
-              fontSize="11px"
-              letterSpacing="0.28em"
-              textTransform="uppercase"
-              color="whiteAlpha.600"
-              mb={5}
-            >
-              Atributos técnicos
-            </Text>
-            <VStack align="stretch" spacing={5}>
-              {playerData.stats.map((s, i) => (
-                <StatBar key={i} label={s.label} value={s.value} />
-              ))}
-            </VStack>
-          </GridItem>
-        </Grid>
+          {seasonTitle(season, "Temporada '25 / '26")}
+        </Text>
+        <StatsGrid tiles={seasonItems} />
 
         <ClubsTimeline />
       </Box>
