@@ -1,218 +1,239 @@
-import { Box, Flex, Text, Image, Divider } from '@chakra-ui/react'
+import { useState } from 'react'
+import { Box, Flex, Grid, Text, Image } from '@chakra-ui/react'
 import { useMatches } from '../../hooks/useMatches'
 
-const STATUS_LABEL = {
-  upcoming: 'Próximo',
-  live: 'En vivo',
-  finished: 'Final',
+// MatchBox · Tarjeta en filas (kit oscuro, opción 6 del rediseño).
+// Una tarjeta de vidrio con una fila por partido: a la izquierda el rótulo y la
+// fecha; a la derecha los escudos con el marcador (o VS) y las siglas debajo.
+// El próximo partido lleva un filete dorado. Los datos salen de useMatches
+// (panel /admin o fallback de matchData.js).
+
+const GLASS = 'rgba(13,19,28,0.8)'
+const LINE = 'rgba(245,240,232,0.12)'
+
+// Siglas de los equipos (si no hay escudo se muestran en un círculo).
+// El orden importa: los nombres más largos van antes que los que contienen.
+const SIGLAS = [
+  ['rosario central', 'CEN'], ['central cordoba', 'CCO'], ['independiente rivadavia', 'IRI'],
+  ['atletico tucuman', 'ATU'], ['godoy cruz', 'GOD'], ['san lorenzo', 'SLO'], ['san martin', 'SMS'],
+  ['newell', 'NOB'], ['boca', 'BOC'], ['river', 'RIV'], ['independiente', 'IND'], ['racing', 'RAC'],
+  ['velez', 'VEL'], ['estudiantes', 'EST'], ['gimnasia', 'GIM'], ['huracan', 'HUR'], ['lanus', 'LAN'],
+  ['banfield', 'BAN'], ['talleres', 'TAL'], ['belgrano', 'BEL'], ['instituto', 'INS'], ['platense', 'PLA'],
+  ['argentinos', 'ARG'], ['defensa', 'DYJ'], ['tigre', 'TIG'], ['union', 'UNI'], ['colon', 'COL'],
+  ['sarmiento', 'SAR'], ['riestra', 'RIE'], ['barracas', 'BAR'], ['aldosivi', 'ALD'],
+]
+const IGNORE = new Set(['c.a', 'ca', 'c.a.', 'club', 'atletico', 'deportivo', 'de', 'la', 'el'])
+
+const normalize = (v = '') =>
+  v.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
+
+function sigla(name = '') {
+  const n = normalize(name)
+  const hit = SIGLAS.find(([k]) => n.includes(k))
+  if (hit) return hit[1]
+  const word = n.split(/\s+/).find((w) => !IGNORE.has(w)) || n
+  return word.replace(/[^a-z]/g, '').slice(0, 3).toUpperCase()
 }
 
-const STATUS_ORDER = { live: 0, upcoming: 1, finished: 2 }
-
-function Shield({ src, name, size }) {
-  if (!src) return <Box boxSize={size} flexShrink={0} />
+function Crest({ team, size }) {
+  const code = sigla(team.name)
+  const [broken, setBroken] = useState(false)
+  // Si el escudo no carga (URL vencida o sin conexión a Storage), se muestra la sigla.
+  if (team.shield && !broken) {
+    return (
+      <Image
+        src={team.shield}
+        alt={team.name}
+        boxSize={size}
+        objectFit="contain"
+        loading="lazy"
+        onError={() => setBroken(true)}
+      />
+    )
+  }
   return (
-    <Image
-      src={src}
-      alt={name}
+    <Flex
       boxSize={size}
-      objectFit="contain"
-      flexShrink={0}
-      loading="lazy"
-    />
-  )
-}
-
-function TeamRow({ team, score, showScore, showShield, shieldSize, isStrip, mt }) {
-  return (
-    <Flex align="center" justify="space-between" gap={{ base: 2, md: 4 }} mt={mt}>
-      <Flex align="center" gap={{ base: 1.5, md: 2 }} minW={0}>
-        {showShield && <Shield src={team.shield} name={team.name} size={shieldSize} />}
-        <Text
-          fontFamily="condensed"
-          fontSize={isStrip ? 'xs' : 'lg'}
-          fontWeight={600}
-          noOfLines={1}
-          color={'brand.brown'}
-        >
-          {team.name}
-        </Text>
-      </Flex>
-      {showScore && (
-        <Text fontFamily="heading" fontSize={isStrip ? 'md' : '2xl'} color="white">
-          {score}
-        </Text>
-      )}
+      align="center"
+      justify="center"
+      borderRadius="full"
+      border="1.5px solid"
+      borderColor="brand.gray"
+      bg="brand.dark"
+      fontFamily="condensed"
+      fontWeight={700}
+      fontSize={{ base: '9px', lg: '11px' }}
+      letterSpacing="0.04em"
+      color="brand.bone"
+      aria-label={team.name}
+    >
+      {code}
     </Flex>
   )
 }
 
-function MatchCard({ match, isStrip }) {
-  // El marcador manda sobre el status: si hay goles cargados se muestra el
-  // resultado, si no la fecha y hora del partido.
-  const showScore = match.homeScore !== null && match.awayScore !== null
-  const showShield = Boolean(match.home.shield || match.away.shield)
-  const shieldSize = isStrip ? { base: '14px', md: '18px' } : '22px'
-  // Fecha y hora se cargan a mano desde el panel y se muestran tal cual.
-  const dateLabel = match.dateLabel
-  const timeLabel = match.timeLabel
-
+function Score({ match }) {
+  const hasScore = match.homeScore !== null && match.awayScore !== null
+  if (!hasScore) {
+    return (
+      <Text fontFamily="heading" fontSize={{ base: '26px', lg: '32px' }} lineHeight={1} color="brand.bone" pt="3px">
+        VS
+      </Text>
+    )
+  }
+  const homeWin = match.homeScore > match.awayScore
+  const awayWin = match.awayScore > match.homeScore
   return (
-    <Box
-      bg="rgba(8,12,18,0.7)"
-      backdropFilter="blur(12px)"
-      border="1px solid"
-      borderColor="whiteAlpha.150"
-      px={{ base: 2, md: 6 }}
-      py={{ base: 2, md: 5 }}
-      w="100%"
-      h={{base:'130px', md:'200px'}}
-      position="relative"
-      sx={{
-        '&::before': {
-          content: '""',
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '32px',
-          height: '3px',
-          bg: 'brand.brown',
-        },
-      }}
+    <Text
+      fontFamily="heading"
+      fontSize={{ base: '32px', lg: '40px' }}
+      lineHeight={1}
+      color="brand.bone"
+      whiteSpace="nowrap"
+      pt="3px"
     >
-      <Flex justify="space-between" align="center" mb={4}>
-        <Text
-          fontFamily="condensed"
-          fontSize={{base:"8px", md:'10px'}}
-          letterSpacing="0.28em"
-          textTransform="uppercase"
-          color="whiteAlpha.600"
-          noOfLines={1}
-        >
-          {match.competition}
-        </Text>
-        <Flex align="center" gap={1.5}>
-          {match.status === 'live' && (
-            <Box w="6px" h="6px" borderRadius="full" bg="red.400" />
-          )}
-          <Text
-            fontFamily="condensed"
-            fontSize={{base:"8px", md:'10px'}}
-            letterSpacing="0.2em"
-            textTransform="uppercase"
-            color={match.status === 'live' ? 'red.300' : 'brand.brown'}
-          >
-            {STATUS_LABEL[match.status] || ''}
-          </Text>
-        </Flex>
-      </Flex>
-
-      <Flex
-        align={{ base: 'flex-start', md: 'center' }}
-        justify="space-between"
-        direction={isStrip ? 'column' : 'column'}
-        gap={isStrip ? 1 : 2}
-      >
-        <Flex
-        direction={'column'}
-        flex={isStrip ? '1' : 'none'}
-        w={isStrip ? 'auto' : '100%'}
-        minW={0}
-        gap={showScore ? '0px' : '7px'}
-        >
-          <TeamRow
-            team={match.home}
-            score={match.homeScore}
-            showScore={showScore}
-            showShield={showShield}
-            shieldSize={shieldSize}
-            isStrip={isStrip}
-          />
-          <TeamRow
-            team={match.away}
-            score={match.awayScore}
-            showScore={showScore}
-            showShield={showShield}
-            shieldSize={shieldSize}
-            isStrip={isStrip}
-            mt={1}
-          />
-        </Flex>
-
-        {!isStrip && <Divider borderColor="whiteAlpha.100" />}
-
-        <Flex
-          direction={isStrip ? 'column' : 'row'}
-          align={isStrip ? 'flex-end' : 'center'}
-          justify="space-between"
-          w={isStrip ? 'auto' : '100%'}
-          gap={1}
-        >
-          {!showScore && dateLabel && (
-          <Text
-            fontFamily="condensed"
-            fontSize={isStrip ? 'xs' : "md"}
-            letterSpacing="0.16em"
-            textTransform="uppercase"
-            color="whiteAlpha.700"
-          >
-            {dateLabel}
-          </Text>
-          )}
-          {!showScore && timeLabel && (
-            <Text
-              fontFamily="heading"
-              fontSize={isStrip ? 'xs' : "lg"}
-              color="brand.brown"
-              letterSpacing="0.04em"
-            >
-              {timeLabel}
-            </Text>
-          )}
-        </Flex>
-      </Flex>
-
-      {match.venue && (
-        <Text
-          position={'absolute'}
-          left={isStrip ? 2 : 6}
-          bottom={isStrip ? 2 : 4}
-          fontFamily="condensed"
-          fontSize={{ base: '8px', md: '11px' }}
-          letterSpacing="0.14em"
-          textTransform="uppercase"
-          color="whiteAlpha.500"
-          noOfLines={1}
-          textAlign={ 'left'}
-        >
-          {match.venue}
-        </Text>
-      )}
-    </Box>
+      <Box as="span" color={homeWin ? 'brand.amber' : undefined}>{match.homeScore}</Box>
+      –
+      <Box as="span" color={awayWin ? 'brand.amber' : undefined}>{match.awayScore}</Box>
+    </Text>
   )
 }
+
+function MatchRow({ match, first }) {
+  const isNext = match.status === 'upcoming'
+  const isLive = match.status === 'live'
+  const hasScore = match.homeScore !== null && match.awayScore !== null
+  const label = isLive ? 'En vivo' : isNext ? 'Próximo' : 'Último'
+  const line1 = isNext
+    ? [match.dateLabel, match.timeLabel].filter(Boolean).join(' · ')
+    : [hasScore ? 'Final' : '', match.dateLabel].filter(Boolean).join(' · ')
+  const line2 = isNext ? match.venue : match.competition
+  const crestSize = { base: '28px', lg: '36px' }
+
+  return (
+    <Grid
+      position="relative"
+      templateColumns="1fr auto"
+      alignItems="center"
+      gap={{ base: '10px', lg: '14px' }}
+      px={{ base: 4, lg: '22px' }}
+      py={{ base: 3, lg: '18px' }}
+      borderTop={first ? 'none' : `1px solid ${LINE}`}
+      _before={
+        isNext || isLive
+          ? {
+              content: '""',
+              position: 'absolute',
+              left: 0,
+              top: { base: 3, lg: '18px' },
+              bottom: { base: 3, lg: '18px' },
+              w: '3px',
+              borderRightRadius: '3px',
+              bg: isLive ? 'red.400' : 'brand.amber',
+            }
+          : undefined
+      }
+    >
+      <Box minW={0}>
+        <Flex align="center" gap={1.5}>
+          {isLive && <Box w="6px" h="6px" borderRadius="full" bg="red.400" />}
+          <Text
+            fontFamily="condensed"
+            fontWeight={700}
+            fontSize={{ base: '11px', lg: '12px' }}
+            letterSpacing="0.24em"
+            textTransform="uppercase"
+            color={isLive ? 'red.300' : isNext ? 'brand.amber' : 'brand.gray'}
+          >
+            {label}
+          </Text>
+        </Flex>
+        {line1 && (
+          <Text
+            mt={{ base: 1, lg: 1.5 }}
+            fontFamily="condensed"
+            fontWeight={600}
+            fontSize={{ base: '11px', lg: '13px' }}
+            letterSpacing="0.12em"
+            textTransform="uppercase"
+            color="brand.bone"
+            lineHeight={1.35}
+          >
+            {line1}
+          </Text>
+        )}
+        {line2 && (
+          <Text
+            display={{ base: 'none', lg: 'block' }}
+            fontFamily="condensed"
+            fontWeight={600}
+            fontSize="13px"
+            letterSpacing="0.12em"
+            textTransform="uppercase"
+            color="brand.gray"
+            lineHeight={1.35}
+          >
+            {line2}
+          </Text>
+        )}
+      </Box>
+
+      <Grid
+        templateColumns={{ base: '34px auto 34px', lg: '44px auto 44px' }}
+        alignItems="center"
+        justifyItems="center"
+        columnGap={{ base: 2, lg: '10px' }}
+        rowGap={{ base: '3px', lg: '5px' }}
+      >
+        <Crest team={match.home} size={crestSize} />
+        <Box gridRow="1 / 3" gridColumn="2">
+          <Score match={match} />
+        </Box>
+        <Crest team={match.away} size={crestSize} />
+        {[match.home, match.away].map((t, i) => (
+          <Text
+            key={i}
+            fontFamily="condensed"
+            fontWeight={700}
+            fontSize={{ base: '10px', lg: '11px' }}
+            letterSpacing="0.12em"
+            color="brand.gray"
+          >
+            {sigla(t.name)}
+          </Text>
+        ))}
+      </Grid>
+    </Grid>
+  )
+}
+
+// Último arriba, próximo abajo (si hay uno en vivo, va primero).
+const ORDER = { live: 0, finished: 1, upcoming: 2 }
 
 export function MatchBox({ variant = 'float' }) {
   const { matches } = useMatches()
+  if (!matches.length) return null
 
-  const sorted = [...matches].sort(
-    (a, b) => (STATUS_ORDER[a.status] ?? 3) - (STATUS_ORDER[b.status] ?? 3)
-  )
-
-  if (!sorted.length) return null
-
+  const sorted = [...matches].sort((a, b) => (ORDER[a.status] ?? 3) - (ORDER[b.status] ?? 3))
   const isStrip = variant === 'strip'
 
   return (
-    <Flex
-      direction={isStrip ? 'row' : "column"}
-      gap={isStrip ? 0 : 1}
-      w={isStrip ? '100%' : { base: 'auto', lg: '290px' }}
+    <Box
+      as="section"
+      aria-label="Partidos"
+      w={isStrip ? '100%' : '340px'}
+      borderRadius="14px"
+      border="1px solid"
+      borderColor={LINE}
+      overflow="hidden"
+      bg={GLASS}
+      backdropFilter="blur(16px) saturate(140%)"
+      boxShadow="0 20px 50px rgba(0,0,0,0.5)"
     >
-      {sorted.map((match) => (
-        <MatchCard key={match.id} match={match} isStrip={isStrip} />
+      {sorted.map((match, i) => (
+        <MatchRow key={match.id} match={match} first={i === 0} />
       ))}
-    </Flex>
+    </Box>
   )
 }
 

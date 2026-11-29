@@ -388,10 +388,10 @@ export function Hero({ ready = true }) {
         <Box
           display={{ base: 'block', lg: 'none' }}
           position="absolute"
-          bottom="24px"
+          bottom="12px"
           left={0}
           right={0}
-          px={1}
+          px="10px"
           zIndex={15}
         >
           <MatchBox variant="strip" />
