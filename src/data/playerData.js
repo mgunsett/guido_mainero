@@ -25,6 +25,7 @@ import videoCover from '../assets/gallery-torneos/Liga Profesional/04-encarando-
 import platense from '../assets/escudos/escudo_platense.webp'
 import sarmiento from '../assets/escudos/escudo_sarmiento.webp'
 import iquique from '../assets/escudos/escudo_iquique.webp'
+import iquiqueGhost from '../assets/escudos/escudo_iquique_ghost.webp' // versión sin el blanco, para el escudo de fondo
 import defensa from '../assets/escudos/escudo_defensa.webp'
 import velez from '../assets/escudos/escudo_velez.webp'
 import instituto from '../assets/escudos/escudo_instituto.webp'
@@ -96,6 +97,7 @@ export const playerData = {
       country: 'Chile',
       years: '2021',
       escudo: iquique,
+      ghost: iquiqueGhost,
       info: 'Préstamo',
     },
     {
