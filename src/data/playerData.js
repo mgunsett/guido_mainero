@@ -19,6 +19,10 @@ import fondoContact from '../assets/fondoContact.webp'
 
 // ── Portada del video ─────────────────────────────────
 import videoCover from '../assets/gallery-torneos/Liga Profesional/04-encarando-por-la-derecha.webp'
+// Portadas de los reels (provisorias, de la galería, hasta tener las de cada reel)
+import reelCover1 from '../assets/gallery-torneos/Liga Profesional/05-festejo-con-la-tribuna.webp'
+import reelCover2 from '../assets/gallery-torneos/Copa Libertadores/02-conduccion-a-toda-velocidad.webp'
+import reelCover3 from '../assets/gallery-torneos/Liga Profesional/01-remate-de-chilena.webp'
 
 
 // ── Logos de clubes ───────────────────────────────────
@@ -130,8 +134,19 @@ export const playerData = {
       duration: '0:46',
       cover: videoCover,
       category: 'Highlights',
+      youtubeId: 'rxANUne9Bzg',
+      source: 'Platense · Temporada 2026',
     },
   ],
+
+  // Reels de Instagram (3) debajo del highlight. url: link al reel; hoy apuntan al perfil
+  // hasta tener los links de cada reel.
+  reels: [
+    { title: 'Festejo con la tribuna', tag: 'Liga Profesional', cover: reelCover1, pos: '50% 35%', url: 'https://www.instagram.com/guidomainero/' },
+    { title: 'Conducción a toda velocidad', tag: 'Copa Libertadores', cover: reelCover2, pos: '45% 40%', url: 'https://www.instagram.com/guidomainero/' },
+    { title: 'Remate de chilena', tag: 'Liga Profesional', cover: reelCover3, pos: '50% 30%', url: 'https://www.instagram.com/guidomainero/' },
+  ],
+  instagram: { user: 'guidomainero', url: 'https://www.instagram.com/guidomainero/' },
 
   // Prensa
   press: [
