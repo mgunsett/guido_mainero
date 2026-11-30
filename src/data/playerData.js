@@ -144,8 +144,8 @@ export const playerData = {
   // Reels de Instagram (3) debajo del highlight. url: link al reel; hoy apuntan al perfil
   // hasta tener los links de cada reel.
   reels: [
-    { title: 'Festejo con la tribuna', tag: 'Liga Profesional', cover: reelCover1, pos: '50% 35%', url: 'https://www.instagram.com/guidomainero/' },
-    { title: 'Conducción a toda velocidad', tag: 'Copa Libertadores', cover: reelCover2, pos: '45% 40%', url: 'https://www.instagram.com/guidomainero/' },
+    { title: 'Festejo con la tribuna', tag: 'Liga Profesional', cover: reelCover1, pos: '50% 35%', url: 'https://www.instagram.com/p/DNjiDrAN2Ti/' },
+    { title: 'Conducción a toda velocidad', tag: 'Copa Libertadores', cover: reelCover2, pos: '45% 40%', url: 'https://www.instagram.com/p/DfLbE1iTF19/' },
     { title: 'Remate de chilena', tag: 'Liga Profesional', cover: reelCover3, pos: '50% 30%', url: 'https://www.instagram.com/guidomainero/' },
   ],
   instagram: { user: 'guidomainero', url: 'https://www.instagram.com/guidomainero/' },

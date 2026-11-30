@@ -133,7 +133,7 @@ export function Hero({ ready = true }) {
     return () => ctx.revert()
   }, [isMobile, ready])
 
-  // ── Mouse parallax — elemento individual + stagger ───
+  // ── Mouse parallax: solo las letras fantasma del fondo ───
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduced || isMobile) return
@@ -150,10 +150,6 @@ export function Hero({ ready = true }) {
 
       const ghostSecond = ghostRef.current?.querySelector('[data-ghost-second]')
       if (ghostSecond) gsap.to(ghostSecond, { x: xn * 6, y: yn * 3, duration: 1.6, ease: 'power2.out' })
-
-      const letterEls = lettersRef.current?.querySelectorAll('[data-letter]')
-      if (letterEls?.length) gsap.to(letterEls, { x: xn * 14, y: yn * 7, duration: 1.2, ease: 'power2.out', stagger: 0.02 })
-
     }
 
     container.addEventListener('mousemove', onMove)
@@ -256,9 +252,12 @@ export function Hero({ ready = true }) {
           alignItems="center"
           justifyContent="center"
           pointerEvents="none"
+          w="100%"
         >
           {words.map((w, wi) => (
-            <Flex key={wi} overflow="hidden" lineHeight={0.82} mt={w.top}>
+            // Solo se recorta en vertical (para la entrada de las letras): con
+            // letterSpacing negativo la caja queda más angosta que la última letra.
+            <Flex key={wi} lineHeight={0.82} mt={w.top} sx={{ overflowX: 'visible', overflowY: 'clip' }}>
               {w.text.split('').map((ch, i) => (
                 <Box
                   key={`${wi}-${i}`}
@@ -376,8 +375,8 @@ export function Hero({ ready = true }) {
         <Box
           display={{ base: 'none', lg: 'block' }}
           position="absolute"
-          right={20}
-          top="60%"
+          right={10}
+          top="70%"
           transform="translateY(-50%)"
           zIndex={15}
         >

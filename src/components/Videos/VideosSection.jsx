@@ -8,6 +8,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 import { playerData } from '../../data/playerData'
 import SectionHeading from '../UI/SectionHeading'
+import { ReelModal } from './ReelModal'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -184,17 +185,32 @@ function Screen({ video }) {
   )
 }
 
-function ReelPost({ reel, user }) {
+// Tilde de cuenta verificada (insignia azul de Instagram)
+function VerifiedBadge({ size = '14px', ...props }) {
+  return (
+    <Box as="svg" viewBox="0 0 40 40" boxSize={size} flex="none" role="img" aria-label="Cuenta verificada" {...props}>
+      <path
+        fill="#0095F6"
+        fillRule="evenodd"
+        d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Zm7.415 11.225 2.254 2.287-11.43 11.5-6.835-6.93 2.244-2.258 4.587 4.581 9.18-9.18Z"
+      />
+    </Box>
+  )
+}
+
+function ReelPost({ reel, user, onOpen }) {
   const icon = { boxSize: '22px' }
   return (
     <Box
       data-post
-      as="a"
-      href={reel.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`Reel: ${reel.title} (abre Instagram)`}
+      as="button"
+      type="button"
+      onClick={() => onOpen(reel)}
+      aria-label={`Ver reel: ${reel.title}`}
       display="block"
+      w="100%"
+      textAlign="left"
+      cursor="pointer"
       borderRadius="12px"
       bg="#0F141C"
       border="1px solid rgba(245,240,232,.12)"
@@ -223,9 +239,12 @@ function ReelPost({ reel, user }) {
           outlineColor="brand.amber"
           outlineOffset="2px"
         />
-        <Text fontFamily="condensed" fontWeight={700} fontSize="14px">
-          {user}
-        </Text>
+        <Flex align="center" gap="4px">
+          <Text fontFamily="condensed" fontWeight={700} fontSize="14px">
+            {user}
+          </Text>
+          <VerifiedBadge />
+        </Flex>
         <Box as={FiMoreHorizontal} ml="auto" opacity={0.8} />
       </Flex>
 
@@ -265,6 +284,7 @@ function ReelPost({ reel, user }) {
         <Text fontSize="14px" lineHeight={1.4} color="rgba(245,240,232,.85)">
           <Box as="span" fontWeight={500} color="brand.bone" mr="6px">
             {user}
+            <VerifiedBadge size="12px" display="inline-block" verticalAlign="-1px" ml="3px" />
           </Box>
           {reel.title}
         </Text>
@@ -289,6 +309,7 @@ export function VideosSection() {
   const reels = playerData.reels || []
   const ig = playerData.instagram
   const wrapRef = useRef(null)
+  const [activeReel, setActiveReel] = useState(null)
 
   useEffect(() => {
     const el = wrapRef.current
@@ -368,9 +389,10 @@ export function VideosSection() {
               sx={{ scrollSnapType: { base: 'x mandatory', md: 'none' }, scrollbarWidth: 'none', '&::-webkit-scrollbar': { display: 'none' } }}
             >
               {reels.map((r) => (
-                <ReelPost key={r.title} reel={r} user={ig.user} />
+                <ReelPost key={r.title} reel={r} user={ig.user} onOpen={setActiveReel} />
               ))}
             </Box>
+            <ReelModal reel={activeReel} onClose={() => setActiveReel(null)} />
           </>
         )}
       </Box>
