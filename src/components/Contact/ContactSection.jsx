@@ -8,10 +8,6 @@ import SectionHeading from '../UI/SectionHeading'
 
 gsap.registerPlugin(ScrollTrigger)
 
-// Contacto "Tarjetas grandes": 2x2, toda la tarjeta es el link. Arriba las
-// redes (Instagram y Transfermarkt), abajo el contacto profesional (en dorado) y la agencia.
-// De fondo, el logo de cada una en gris y tenue. Sin logo, van las iniciales.
-
 const EASE = 'cubic-bezier(0.23,1,0.32,1)'
 const BG = '#080C12'
 const initials = (n) => n.split(/\s+/).map((w) => w[0]).join('').slice(0, 3).toUpperCase()
@@ -20,16 +16,18 @@ function buildCards() {
   const [ig, tm] = playerData.socialMedia
   const [rep, mkt] = playerData.contact
   return [
-    ig && { role: `Directo con ${playerData.name.charAt(0)}${playerData.name.slice(1).toLowerCase()}`, name: ig.label, sub: ig.handle, url: ig.url, icon: FaInstagram },
-    tm && { role: 'Ficha profesional', name: 'Transfermarkt', sub: 'Trayectoria y valor de mercado', url: tm.url, img: tm.image },
-    rep && { role: rep.title, name: rep.handle, sub: '@cornerfootballagency · Clubes y transferencias', url: rep.url, img: rep.image, highlight: true },
-    mkt && { role: mkt.title, name: 'LED Sports', sub: '@_ledsports · Marcas y acciones comerciales', url: mkt.url, img: mkt.image },
+    ig && { role: `Personal`, name: ig.label, sub: ig.handle, url: ig.url, icon: FaInstagram },
+    tm && { role: 'Ficha profesional', name: 'Transfermarkt', sub: 'Estadisticas', url: tm.url, img: tm.image, fill: true },
+    rep && { role: rep.title, name: rep.handle, sub: '@cornerfootballagency', url: rep.url, img: rep.image, highlight: true },
+    mkt && { role: mkt.title, name: 'LED Sports', sub: '@_ledsports', url: mkt.url, img: mkt.image },
   ].filter(Boolean)
 }
 
-function Logo({ card, size }) {
+function Logo({ card, size, badge }) {
   if (card.icon) return <Box as={card.icon} fontSize={size} />
-  if (!card.img) return <Text as="span" fontFamily="heading" fontSize={size === '28px' ? '20px' : size} lineHeight={1} letterSpacing="0.02em">{initials(card.name)}</Text>
+  if (!card.img) return <Text as="span" fontFamily="heading" fontSize={badge ? '20px' : size} lineHeight={1} letterSpacing="0.02em">{initials(card.name)}</Text>
+  // fill: el logo cubre todo el círculo (se agranda un poco para tapar sus esquinas redondeadas)
+  if (badge && card.fill) return <Image src={card.img} alt="" w="100%" h="100%" objectFit="cover" transform="scale(1.18)" />
   return <Image src={card.img} alt="" w="100%" h="100%" objectFit="contain" />
 }
 
@@ -82,8 +80,8 @@ function ContactCard({ card }) {
       )}
 
       <Flex justify="space-between" align="flex-start" position="relative">
-        <Box boxSize="64px" borderRadius="full" bg={BG} display="grid" placeItems="center" color="brand.amber" p={card.icon ? 0 : '7px'} overflow="hidden">
-          <Logo card={card} size="28px" />
+        <Box boxSize="64px" borderRadius="full" bg={BG} display="grid" placeItems="center" color="brand.amber" p={card.icon || card.fill ? 0 : '7px'} overflow="hidden">
+          <Logo card={card} size={card.icon ? '34px' : '28px'} badge />
         </Box>
         <Box className="c-arrow" aria-hidden="true" boxSize="48px" borderRadius="full" border="1.5px solid currentColor" display="grid" placeItems="center" fontSize="18px" transition={`transform .35s ${EASE}`}>
           ↗

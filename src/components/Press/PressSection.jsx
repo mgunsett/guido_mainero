@@ -8,10 +8,6 @@ import SectionHeading from '../UI/SectionHeading'
 
 gsap.registerPlugin(ScrollTrigger)
 
-// Prensa "Zócalo" (kit oscuro, tomada del modelo de Ivan Colman): cada nota es el gráfico de una
-// transmisión. La foto en blanco y negro a todo el ancho y un zócalo de vidrio con el medio, la
-// fecha, el titular corto y un recuadro dorado con un dato. Debajo, un canal por medio para cambiar
-// la nota: el zócalo vuelve a entrar con un barrido y la foto se funde. Con teclado, sin animación.
 
 const EASE = 'cubic-bezier(0.23, 1, 0.32, 1)'
 const HOVER = '@media (hover: hover) and (pointer: fine)'
@@ -21,9 +17,9 @@ const initials = (n) => {
 }
 
 function MediaLogo({ item, size }) {
-  if (item.logo) return <Image src={item.logo} alt="" w={size} h={size} objectFit="contain" />
+  if (item.logo) return <Image src={item.logo} alt="" w={size} h={size} objectFit="contain" borderRadius="4px" />
   return (
-    <Text as="span" fontFamily="heading" fontSize={size === '48px' ? { base: '17px', md: '24px' } : '16px'} lineHeight={1} letterSpacing="0.02em">
+    <Text as="span" fontFamily="heading" fontSize={typeof size === 'object' ? { base: '17px', md: '24px' } : '16px'} lineHeight={1} letterSpacing="0.02em">
       {initials(item.media)}
     </Text>
   )
@@ -86,13 +82,11 @@ export function PressSection() {
   const item = press[shown]
 
   return (
-    <Box as="section" id="press" ref={sectionRef} position="relative" bg="#080C12" px={{ base: 6, md: 12, lg: 20 }} py={{ base: 20, md: 28 }}>
+    <Box as="section" id="press" ref={sectionRef} position="relative" bg="#080C12" px={{ base: 6, md: 12, lg: 20 }} py={{ base: 16, md: 14 }}>
       <Box maxW="1400px" mx="auto">
-        <Flex data-reveal justify="space-between" align={{ base: 'flex-start', md: 'flex-end' }} direction={{ base: 'column', md: 'row' }} gap={{ base: 0, md: 6 }}>
+        <Flex data-reveal justify="space-between" align={{ base: 'flex-start', md: 'flex-end' }} direction={{ base: 'column', md: 'row' }} gap={{ base: 0, md: 6 }} sx={{ '& > *': { mb: { md: '24px !important' } } }}>
           <SectionHeading eyebrow="En los medios" title="PREN" accent="SA" />
-          <Text maxW="40ch" mb={{ base: 8, md: 14 }} fontSize="15px" lineHeight={1.55} color="brand.gray">
-            Lo que se dijo de Guido en la Liga Profesional y la Copa Libertadores. Elegí un medio para ver su nota.
-          </Text>
+          
         </Flex>
 
         {/* Pantalla */}
@@ -104,11 +98,12 @@ export function PressSection() {
           aria-live="polite"
           position="relative"
           w="100%"
-          maxH={{ md: '78vh' }}
+          h={{ md: 'calc(100vh - 340px)' }}
+          minH={{ md: '360px' }}
           borderRadius="14px"
           overflow="hidden"
           bg="black"
-          sx={{ aspectRatio: { base: '4 / 5', md: '4 / 3', lg: '16 / 9' }, isolation: 'isolate' }}
+          sx={{ aspectRatio: { base: '4 / 5', md: 'auto' }, isolation: 'isolate' }}
         >
           <Image
             src={item.photo}
@@ -125,27 +120,7 @@ export function PressSection() {
           />
           <Box position="absolute" inset={0} zIndex={1} pointerEvents="none" bg="linear-gradient(180deg, transparent 55%, rgba(8,12,18,.5))" />
 
-          <Flex
-            position="absolute"
-            top={{ base: '14px', md: '22px' }}
-            left={{ base: '14px', md: '24px' }}
-            zIndex={2}
-            align="center"
-            gap="9px"
-            px="12px"
-            py="8px"
-            borderRadius="6px"
-            bg="rgba(8,12,18,.65)"
-            backdropFilter="blur(8px)"
-            fontFamily="condensed"
-            fontWeight={700}
-            fontSize={{ base: '11px', md: '13px' }}
-            letterSpacing="0.2em"
-            textTransform="uppercase"
-          >
-            <Box boxSize="8px" borderRadius="full" bg="brand.amber" />
-            Nota en {item.media}
-          </Flex>
+         
 
           {/* Zócalo */}
           <Box
@@ -160,8 +135,8 @@ export function PressSection() {
             alignItems="stretch"
             sx={{ clipPath: wipe ? 'inset(0 100% 0 0)' : 'inset(0)', transition: wipe ? 'none' : `clip-path .32s ${EASE}` }}
           >
-            <Flex w={{ base: '50px', md: '80px' }} align="center" justify="center" bg="rgba(245,240,232,.9)" color="#0b0f15" borderLeftRadius="10px">
-              <MediaLogo item={item} size="48px" />
+            <Flex w={{ base: '56px', md: '88px' }} align="center" justify="center" bg={item.logoBg || 'rgba(245,240,232,.9)'} color="#0b0f15" borderLeftRadius="10px" transition={`background .3s ${EASE}`}>
+              <MediaLogo item={item} size={{ base: '44px', md: '64px' }} />
             </Flex>
             <Flex direction="column" justify="center" minW={0} px={{ base: '12px', md: '24px' }} py={{ base: '11px', md: '14px' }} bg="rgba(8,12,18,.52)" backdropFilter="blur(14px) saturate(1.1)">
               <Flex align="center" gap={{ base: '10px', md: '16px' }} wrap="wrap">
@@ -238,7 +213,7 @@ export function PressSection() {
                 align="center"
                 gap="14px"
                 px="18px"
-                py="16px"
+                py={{ base: '16px', md: '12px' }}
                 borderRadius="12px"
                 border="1px solid"
                 borderColor={on ? 'brand.bone' : 'rgba(245,240,232,.2)'}
@@ -254,8 +229,8 @@ export function PressSection() {
                   [HOVER]: on ? {} : { '&:hover': { borderColor: 'rgba(245,240,232,.5)' } },
                 }}
               >
-                <Flex boxSize="42px" flex="none" borderRadius="8px" bg={on ? '#0b0f15' : 'brand.bone'} color={on ? 'brand.bone' : '#0b0f15'} align="center" justify="center" aria-hidden="true">
-                  <MediaLogo item={p} size="34px" />
+                <Flex boxSize="46px" flex="none" borderRadius="8px" overflow="hidden" bg={p.logoBg || (on ? '#0b0f15' : 'brand.bone')} color={on ? 'brand.bone' : '#0b0f15'} align="center" justify="center" aria-hidden="true" boxShadow={on ? '0 0 0 1px rgba(11,15,21,.15)' : 'none'}>
+                  <MediaLogo item={p} size="40px" />
                 </Flex>
                 <Box minW={0}>
                   <Text fontFamily="condensed" fontWeight={700} fontSize="17px" letterSpacing="0.02em" noOfLines={1}>{p.media}</Text>
