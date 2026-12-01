@@ -9,7 +9,7 @@ import Hero from './components/Hero/Hero'
 import FinalSection from './components/Final/FinalSection'
 import StatsSection from './components/Stats/StatsSection'
 import VideosSection from './components/Videos/VideosSection'
-import { GalleryVestuario as GallerySection } from './components/GalleryTournaments'
+import { GalleryMosaico as GallerySection } from './components/GalleryTournaments'
 import PressSection from './components/Press/PressSection'
 import ContactSection from './components/Contact/ContactSection'
 

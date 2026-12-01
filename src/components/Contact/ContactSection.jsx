@@ -1,245 +1,137 @@
-import { Box, Flex, Text, SimpleGrid, Grid, Image } from '@chakra-ui/react'
+import { useRef, useEffect } from 'react'
+import { Box, Flex, Grid, Text, Image } from '@chakra-ui/react'
+import { FaInstagram } from 'react-icons/fa6'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { playerData } from '../../data/playerData'
 import SectionHeading from '../UI/SectionHeading'
-import { useScrubReveal } from '../../hooks/useScrubReveal'
 
-function SocialCard({ item }) {
-  const Icon = item.iconBg
-  return (
-    <Box
-      as="a"
-      href={item.url}
-      target={item.url?.startsWith('http') ? '_blank' : undefined}
-      rel="noopener noreferrer"
-      position="relative"
-      overflow="hidden"
-      bg="rgba(255,255,255,0.02)"
-      border="1px solid"
-      borderColor="whiteAlpha.100"
-      p={{ base: 6, md: 8 }}
-      transition="all 0.3s ease"
-      role="group"
-      _hover={{
-        transform: 'translateY(-3px)',
-        borderColor: 'rgba(156,117,90,0.5)',
-      }}
-    >
-      {/* watermark gigante */}
-      <Box
-        position="absolute"
-        right="-10px"
-        bottom="-40px"
-        opacity={0.05}
-        transition="all 0.4s ease"
-        _groupHover={{ opacity: 0.18, color: (item.hoverColor) }}
-        color="white"
-        pointerEvents="none"
-      >
-        <Box as={Icon} fontSize="180px" />
-      </Box>
-      <Box position="relative">
-        {item.icon && (
-        <Box
-          as={Icon}
-          fontSize="28px"
-          mb={6}
-          color="whiteAlpha.700"
-          transition="color 0.3s ease"
-          _groupHover={{ color: item.hoverColor }}
-        />
-        )}
-        {item.image && (
-          <Image
-          src={item.image}
-          w={'30px'}
-          h={'30px'}
-          mb={6}
-          filter="brightness(0.3)"
-          color="whiteAlpha.700"
-          transition="all 0.3s ease"
-          _groupHover={{ color: item.hoverColor, filter:"brightness(0.9)"}}
-        />
-        )}
-        <Text
-          fontFamily="condensed"
-          fontSize="10px"
-          letterSpacing="0.24em"
-          textTransform="uppercase"
-          color="whiteAlpha.500"
-          mb={1}
-        >
-          {item.label}
-        </Text>
-        <Text fontFamily="heading" fontSize="2xl">
-          {item.handle}
-        </Text>
-      </Box>
-    </Box>
-  )
+gsap.registerPlugin(ScrollTrigger)
+
+// Contacto "Tarjetas grandes": 2x2, toda la tarjeta es el link. Arriba las
+// redes (Instagram y Transfermarkt), abajo el contacto profesional (en dorado) y la agencia.
+// De fondo, el logo de cada una en gris y tenue. Sin logo, van las iniciales.
+
+const EASE = 'cubic-bezier(0.23,1,0.32,1)'
+const BG = '#080C12'
+const initials = (n) => n.split(/\s+/).map((w) => w[0]).join('').slice(0, 3).toUpperCase()
+
+function buildCards() {
+  const [ig, tm] = playerData.socialMedia
+  const [rep, mkt] = playerData.contact
+  return [
+    ig && { role: `Directo con ${playerData.name.charAt(0)}${playerData.name.slice(1).toLowerCase()}`, name: ig.label, sub: ig.handle, url: ig.url, icon: FaInstagram },
+    tm && { role: 'Ficha profesional', name: 'Transfermarkt', sub: 'Trayectoria y valor de mercado', url: tm.url, img: tm.image },
+    rep && { role: rep.title, name: rep.handle, sub: '@cornerfootballagency · Clubes y transferencias', url: rep.url, img: rep.image, highlight: true },
+    mkt && { role: mkt.title, name: 'LED Sports', sub: '@_ledsports · Marcas y acciones comerciales', url: mkt.url, img: mkt.image },
+  ].filter(Boolean)
 }
 
-function ContactRow({ item, gold }) {
-  const Icon = item.icon
+function Logo({ card, size }) {
+  if (card.icon) return <Box as={card.icon} fontSize={size} />
+  if (!card.img) return <Text as="span" fontFamily="heading" fontSize={size === '28px' ? '20px' : size} lineHeight={1} letterSpacing="0.02em">{initials(card.name)}</Text>
+  return <Image src={card.img} alt="" w="100%" h="100%" objectFit="contain" />
+}
+
+function ContactCard({ card }) {
+  const hl = card.highlight
   return (
     <Box
       as="a"
-      href={item.url}
-      target={item.url?.startsWith('http') ? '_blank' : undefined}
+      href={card.url}
+      target="_blank"
       rel="noopener noreferrer"
-      display="block"
-      bg="rgba(255,255,255,0.02)"
+      data-reveal
+      position="relative"
+      overflow="hidden"
+      display="flex"
+      flexDirection="column"
+      justifyContent="space-between"
+      minH={{ base: '200px', md: '260px' }}
+      p={{ base: '22px', md: '30px' }}
+      bg={hl ? 'brand.amber' : '#0F141C'}
       border="1px solid"
-      borderColor="whiteAlpha.100"
-      borderLeftColor= {gold ? 'brand.gold' : 'rgba(156,117,90,0.5)'}  
-      borderLeftWidth= '4px'
-      borderLeftStyle= 'solid'
-      p={{ base: 5, md: 8 }}
-      transition="all 0.3s ease"
-      role="group"
-      _hover={{
-        transform: 'translateY(-3px)',
-        borderColor: gold ? 'brand.gold' : 'rgba(156,117,90,0.5)',
+      borderColor={hl ? 'brand.amber' : 'rgba(245,240,232,.08)'}
+      color={hl ? BG : 'white'}
+      transition={`background .35s ${EASE}`}
+      _focusVisible={{ outline: '2px solid', outlineColor: 'brand.amber', outlineOffset: '2px' }}
+      sx={{
+        '@media (hover: hover) and (pointer: fine)': {
+          ...(hl ? {} : { '&:hover': { bg: '#141B26' } }),
+          '&:hover .c-arrow': { transform: 'rotate(45deg)' },
+        },
       }}
     >
-      <Flex align="center" gap={4}>
-        {item.icon && (
-          <Box
-            ml={3}
-            as={Icon}
-            fontSize="40px"
-            color='brand.brown'
-            opacity={0.4}
-            _groupHover={{ opacity: 1, color: 'rgba(156, 118, 90, 0.66)' }}
-          />
-        )}
-        {item.image && (
-          <Box boxSize="60px" overflow="hidden" transition="all 0.5s ease" >
-            <Image 
-            src={item.image} 
-            alt={item.label} 
-            w="100%"
-            filter="brightness(0.3)"
-            transition="all 0.3s ease"
-            _groupHover={{ 
-              filter: 'brightness(0.9)',
-             }}
-             />
-          </Box>
-        )}
-        <Box ml={gold ? '8px' : '16px'}>
-          <Text
-            fontFamily="condensed"
-            fontSize="10px"
-            letterSpacing="0.24em"
-            textTransform="uppercase"
-            color="whiteAlpha.500"
-          >
-            {item.label}
-          </Text>
-          <Text fontFamily="heading" fontSize="2xl" fontWeight={500}>
-            {item.handle}
-          </Text>
+      {/* Logo de fondo, sin color (solo si hay logo o ícono) */}
+      {(card.icon || card.img) && (
+      <Box
+        aria-hidden="true"
+        position="absolute"
+        right={{ base: '-24px', md: '-24px' }}
+        bottom={{ base: '-28px', md: '-34px' }}
+        boxSize={{ base: '140px', md: '190px' }}
+        display="grid"
+        placeItems="center"
+        pointerEvents="none"
+        opacity={hl ? 0.22 : 0.08}
+        color={hl ? BG : 'white'}
+        sx={{ img: { filter: hl ? 'grayscale(1) brightness(.4)' : 'grayscale(1) brightness(1.6)', mixBlendMode: hl ? 'multiply' : 'normal' } }}
+      >
+        <Logo card={card} size={{ base: '140px', md: '190px' }} />
+      </Box>
+      )}
+
+      <Flex justify="space-between" align="flex-start" position="relative">
+        <Box boxSize="64px" borderRadius="full" bg={BG} display="grid" placeItems="center" color="brand.amber" p={card.icon ? 0 : '7px'} overflow="hidden">
+          <Logo card={card} size="28px" />
+        </Box>
+        <Box className="c-arrow" aria-hidden="true" boxSize="48px" borderRadius="full" border="1.5px solid currentColor" display="grid" placeItems="center" fontSize="18px" transition={`transform .35s ${EASE}`}>
+          ↗
         </Box>
       </Flex>
+
+      <Box position="relative" mt={6}>
+        <Text fontFamily="condensed" fontSize="12px" fontWeight="bold" letterSpacing="0.22em" textTransform="uppercase" color={hl ? BG : 'brand.brown'} opacity={hl ? 0.7 : 1}>
+          {card.role}
+        </Text>
+        <Text as="h3" mt={2} fontFamily="heading" fontWeight="normal" fontSize={{ base: '30px', md: 'clamp(30px, 2.8vw, 44px)' }} lineHeight={1} textTransform="uppercase">
+          {card.name}
+        </Text>
+        <Text mt={2} fontFamily="condensed" fontSize="15px" opacity={0.75}>{card.sub}</Text>
+      </Box>
     </Box>
   )
 }
 
 export function ContactSection() {
-  const professional = playerData.contact.filter(
-    (c) => c.title === 'Contacto profesional'
-  )
-  const representative = playerData.contact.filter(
-    (c) => c.title === 'Representante'
-  )
+  const sectionRef = useRef(null)
+  const cards = buildCards()
 
-  const socialRef = useScrubReveal({ y: 40 })
-  const proRef = useScrubReveal({ y: 40, delay: 0.05 })
-  const repRef = useScrubReveal({ y: 40, delay: 0.1 })
+  useEffect(() => {
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.fromTo(
+        gsap.utils.toArray('[data-reveal]', sectionRef.current),
+        { y: 30, opacity: 0 },
+        {
+          y: 0, opacity: 1, duration: 0.9, ease: 'expo.out', stagger: 0.07,
+          scrollTrigger: { trigger: sectionRef.current, start: 'top 75%', once: true },
+        }
+      )
+    })
+    return () => mm.revert()
+  }, [])
 
   return (
-    <Box
-      as="section"
-      id="contact"
-      position="relative"
-      bg="#080C12"
-      px={{ base: 6, md: 12, lg: 20 }}
-      py={{ base: 20, md: 28 }}
-      overflow="hidden"
-    >
-      <Box className="deco-grid" />
-
-     
-
-      <Box
-        position="absolute"
-        top="0"
-        right="-5%"
-        w="50vw"
-        h="50vw"
-        background="radial-gradient(ellipse, rgba(156,117,90,0.06) 0%, transparent 70%)"
-        pointerEvents="none"
-      />
-
-      <Box position="relative" zIndex={1}>
-        <SectionHeading eyebrow="#Redes" title="CONT" accent="ACTO" />
-
-        {/* Social media */}
-        <Box ref={socialRef} mb={4}>
-          <Text
-            fontFamily="condensed"
-            fontSize="11px"
-            letterSpacing="0.28em"
-            textTransform="uppercase"
-            color="whiteAlpha.600"
-            mb={5}
-          >
-            Redes sociales
-          </Text>
-          <SimpleGrid columns={{ base: 1, sm: 2, lg: 2 }} spacing={4}>
-            {playerData.socialMedia.map((s, i) => (
-              <SocialCard key={i} item={s} />
-            ))}
-          </SimpleGrid>
+    <Box as="section" id="contact" ref={sectionRef} position="relative" bg="brand.dark" px={{ base: 4, md: 12, lg: 20 }} py={{ base: 16, md: 28 }}>
+      <Box maxW="1400px" mx="auto">
+        <Box data-reveal>
+          <SectionHeading eyebrow="Hablemos" title="CONT" accent="ACTO" />
         </Box>
 
-        {/* Contacto profesional */}
-        <Box ref={proRef} mb={4}>
-          <Text
-            fontFamily="condensed"
-            fontSize="11px"
-            letterSpacing="0.28em"
-            textTransform="uppercase"
-            color="whiteAlpha.600"
-            mb={5}
-          >
-            Representante Deportivo
-          </Text>
-          <Grid templateColumns={{ base: '1fr', md: '1fr' }} gap={4}>
-            {professional.map((c, i) => (
-              <ContactRow key={i} item={c} />
-            ))}
-          </Grid>
-        </Box>
-
-        {/* Representante */}
-        <Box ref={repRef}>
-          <Text
-            fontFamily="condensed"
-            fontSize="11px"
-            letterSpacing="0.28em"
-            textTransform="uppercase"
-            color="brand.gold"
-            mb={5}
-          >
-            Representante de marketing
-          </Text>
-          <Grid templateColumns={{ base: '1fr', md: '1fr' }} gap={4}>
-            {representative.map((c, i) => (
-              <ContactRow key={i} item={c} gold />
-            ))}
-          </Grid>
-        </Box>
+        <Grid templateColumns={{ base: '1fr', md: '1fr 1fr' }} gap={3}>
+          {cards.map((c) => <ContactCard key={c.name} card={c} />)}
+        </Grid>
       </Box>
     </Box>
   )
