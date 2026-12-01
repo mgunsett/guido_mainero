@@ -9,10 +9,6 @@ import useCountdown, { pad2 } from '../../hooks/useCountdown'
 
 gsap.registerPlugin(ScrollTrigger)
 
-// Final · "Entradas" (modelo 02-final/O2 del catálogo, kit oscuro).
-// Arriba la foto del festejo a todo el ancho con CLUB VS RIVAL y la cuenta regresiva;
-// abajo el camino como entradas de cancha: cada ronda es una entrada usada (sello SUPERADA)
-// y la última es la entrada de la final, en crema. Mobile: entradas horizontales apiladas.
 
 const ACC = '#9C755A' // brand.brown
 const ACC2 = '#C9A84C' // brand.amber
@@ -217,9 +213,7 @@ export default function FinalSection() {
             <div className="k">{finalData.kicker}</div>
             <h3>{finalData.title}</h3>
           </div>
-          <p>
-            <b>{finalData.claim}</b> {finalSummary.played} series sin perder, {finalSummary.pens} por penales.
-          </p>
+          
         </div>
 
         <div className="row">

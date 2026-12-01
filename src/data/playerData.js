@@ -133,20 +133,20 @@ export const playerData = {
     {
       id: 'v1',
       title: 'Highlights 2026',
-      duration: '0:46',
+      duration: '8:39',
       cover: videoCover,
       category: 'Highlights',
       youtubeId: 'rxANUne9Bzg',
-      source: 'Platense · Temporada 2026',
+      source: 'Platense',
     },
   ],
 
   // Reels de Instagram (3) debajo del highlight. url: link al reel; hoy apuntan al perfil
   // hasta tener los links de cada reel.
   reels: [
-    { title: 'Festejo con la tribuna', tag: 'Liga Profesional', cover: reelCover1, pos: '50% 35%', url: 'https://www.instagram.com/p/DNjiDrAN2Ti/' },
-    { title: 'Conducción a toda velocidad', tag: 'Copa Libertadores', cover: reelCover2, pos: '45% 40%', url: 'https://www.instagram.com/p/DfLbE1iTF19/' },
-    { title: 'Remate de chilena', tag: 'Liga Profesional', cover: reelCover3, pos: '50% 30%', url: 'https://www.instagram.com/guidomainero/' },
+    { title: 'En Partido', tag: 'Liga Profesional', cover: reelCover1, pos: '50% 35%', url: 'https://www.instagram.com/p/DNjiDrAN2Ti/' },
+    { title: 'Semifinal vs Atl. Tucumán', tag: 'Copa Argentina', cover: reelCover2, pos: '45% 40%', url: 'https://www.instagram.com/p/DfLbE1iTF19/' },
+    { title: 'Highlights', tag: 'Liga Profesional', cover: reelCover3, pos: '50% 30%', url: 'https://www.instagram.com/p/DePuvjyT7bI/?hl=es' },
   ],
   instagram: { user: 'guidomainero', url: 'https://www.instagram.com/guidomainero/' },
 

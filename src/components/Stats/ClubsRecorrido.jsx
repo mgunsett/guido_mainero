@@ -8,13 +8,6 @@ import { playerData } from '../../data/playerData'
 
 gsap.registerPlugin(ScrollTrigger)
 
-// Clubes · Recorrido (opción 8 del rediseño, kit oscuro).
-// La trayectoria en un encuadre grande: del club actual (izquierda) al debut
-// (derecha). Cada escudo es una parada sobre una línea dorada y tiene una
-// tarjeta compacta con los años, el nombre, el país, el vínculo, los títulos y el
-// escudo gigante de fondo (club.ghost si el escudo necesita una versión aparte).
-// Se recorre con flechas, arrastrando o deslizando.
-
 const GAP = 20
 const firstYear = (years = '') => parseInt(String(years).match(/\d{4}/)?.[0], 10)
 const country = (c = '') => c.replace(/^liga\s+/i, '')
