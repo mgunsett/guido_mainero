@@ -1,6 +1,7 @@
 import { Box, Flex, Text } from '@chakra-ui/react'
 
 import Crest from './Crest'
+import { pulseSx } from './pulse'
 
 // Entradas de cancha del "Camino a la final".
 // Desktop/tablet: entrada vertical, con el talón abajo. Mobile (base): horizontal, con el talón a la derecha.
@@ -151,24 +152,32 @@ export function RoundTicket({ match, club, ownCrest }) {
   )
 }
 
-export function FinalTicket({ final, club, ownCrest, competition }) {
+export function FinalTicket({ final, club, ownCrest, competition, live = false }) {
   return (
     <TicketShell
       light
       cutV="92px"
       cutH="110px"
-      aria-label={`Final: ${club} contra ${final.rival.name}, ${final.date} a las ${final.time}`}
+      aria-label={live ? `Final: ${club} contra ${final.rival.name}, se está jugando ahora` : `Final: ${club} contra ${final.rival.name}, ${final.date} a las ${final.time}`}
       _before={{
         content: '""',
         position: 'absolute',
         inset: '0 0 auto',
         h: '6px',
-        bgGradient: 'linear(to-r, brand.brown, brand.amber)',
+        bgGradient: live ? 'none' : 'linear(to-r, brand.brown, brand.amber)',
+        bg: live ? '#d93a2f' : undefined,
         borderTopRadius: '8px',
       }}
     >
       <Box flex={1} p={{ base: '14px', md: '16px 16px 14px' }}>
-        <Text {...label} color="#6b6256">{final.dateShort} · {final.time} h</Text>
+        {live ? (
+          <Text {...label} color="#c8352b" display="flex" alignItems="center">
+            <Box as="span" aria-hidden="true" boxSize="8px" borderRadius="full" bg="#ff5a4f" mr="8px" sx={pulseSx} />
+            En juego ahora
+          </Text>
+        ) : (
+          <Text {...label} color="#6b6256">{final.dateShort} · {final.time} h</Text>
+        )}
         <Text fontFamily="heading" fontSize={{ base: '40px', md: '46px' }} lineHeight={1} mt="4px" textTransform="uppercase">Final</Text>
         <Flex align="center" gap="8px" mt={{ base: '6px', md: '18px' }}>
           <Crest src={ownCrest} code="PLA" display={{ base: 'none', md: 'block' }} />

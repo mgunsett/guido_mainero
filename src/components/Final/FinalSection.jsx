@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 import { finalData } from '../../data/finalData'
 import { playerData } from '../../data/playerData'
+import useCountdown from '../../hooks/useCountdown'
 import FinalCountdown from './FinalCountdown'
 import { RoundTicket, FinalTicket } from './Ticket'
 
@@ -25,6 +26,8 @@ export default function FinalSection() {
   const rowRef = useRef(null)
   const { club, final, path, photo } = finalData
   const ownCrest = playerData.logoCurrentClub
+  // Un solo reloj para la tarjeta y la entrada de la final (estado upcoming, live o past)
+  const countdown = useCountdown(final.kickoff)
 
   // Una sola animación: las entradas se reparten una tras otra al aparecer.
   useEffect(() => {
@@ -118,7 +121,7 @@ export default function FinalSection() {
           </Text>
         </Box>
         <Box position="relative" zIndex={1} w={{ base: '100%', xl: 'auto' }}>
-          <FinalCountdown kickoff={final.kickoff} />
+          <FinalCountdown countdown={countdown} />
         </Box>
       </Flex>
 
@@ -142,7 +145,7 @@ export default function FinalSection() {
           {path.map((m) => (
             <RoundTicket key={m.round} match={m} club={club} ownCrest={ownCrest} />
           ))}
-          <FinalTicket final={final} club={club} ownCrest={ownCrest} competition={finalData.competition} />
+          <FinalTicket final={final} club={club} ownCrest={ownCrest} competition={finalData.competition} live={countdown.status === 'live'} />
         </Grid>
       </Box>
     </Box>
