@@ -112,12 +112,12 @@ export default function FinalSection() {
             mt={3}
           >
             {club}
-            <Box as="span" display="block" color="transparent" sx={{ WebkitTextStroke: '1.5px #C9A84C' }}>
+            <Box as="span" display="block" fontSize={{ base: '48px', md: 'clamp(40px, 4vw, 60px)' }} color="transparent" sx={{ WebkitTextStroke: '1.5px #C9A84C' }}>
               vs {final.rival.short}
             </Box>
           </Heading>
           <Text mt="22px" fontFamily="condensed" fontSize="15px" fontWeight={600} letterSpacing="0.14em" textTransform="uppercase">
-            <Box as="b" color="brand.amber" fontWeight={600}>{final.date} · {final.time} h</Box> · {final.venue}, {final.city}
+            <Box as="b" color="brand.amber" fontWeight={600}>{final.date} · {final.time} hs</Box> · {final.venue}, {final.city}
           </Text>
         </Box>
         <Box position="relative" zIndex={1} w={{ base: '100%', xl: 'auto' }}>

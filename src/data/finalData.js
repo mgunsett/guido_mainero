@@ -19,7 +19,7 @@ export const finalData = {
   claim: 'Primera final de Copa Argentina en la historia del Calamar.',
   final: {
     kickoff: '2026-12-02T20:00:00-03:00',
-    date: 'Miércoles 2 de diciembre',
+    date: 'Miércoles 2 de dic',
     dateShort: '2 DIC',
     time: '20:00',
     venue: 'Estadio Único Madre de Ciudades',
