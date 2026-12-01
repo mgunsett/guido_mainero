@@ -6,6 +6,7 @@ import Loader from './components/UI/Loader'
 import Navbar from './components/UI/Navbar'
 import Footer from './components/UI/Footer'
 import Hero from './components/Hero/Hero'
+import FinalSection from './components/Final/FinalSection'
 import StatsSection from './components/Stats/StatsSection'
 import VideosSection from './components/Videos/VideosSection'
 import { GalleryVestuario as GallerySection } from './components/GalleryTournaments'
@@ -54,11 +55,13 @@ function App() {
       <Box position="relative" bg="brand.dark" overflowX="hidden">
         <Navbar ready={revealed} />
         <Hero ready={revealed} />
-        {/* StatsSection is pulled up −100vh so it slides over the still-pinned
-            Hero (the "section reveal" cover). This −100vh mirrors the 100vh
-            cover phase reserved by the Hero's tall sticky wrapper. zIndex 21
-            guarantees it paints above the Hero (zIndex 1). */}
+        {/* FinalSection (Camino a la final) is pulled up −100vh so it slides over
+            the still-pinned Hero (the "section reveal" cover), and StatsSection
+            follows it. This −100vh mirrors the 100vh cover phase reserved by the
+            Hero's tall sticky wrapper. zIndex 21 guarantees it paints above the
+            Hero (zIndex 1). Si no hay final, sacar <FinalSection /> y su link del navbar. */}
         <Box position="relative" zIndex={21} mt={{ base: '-100vh', md: '-100vh' }}>
+          <FinalSection />
           <StatsSection />
         </Box>
         <VideosSection />
