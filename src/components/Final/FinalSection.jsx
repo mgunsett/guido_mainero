@@ -81,7 +81,7 @@ export default function FinalSection() {
           position: 'absolute',
           inset: 0,
           bg: {
-            base: 'linear-gradient(0deg,#080C12 6%,rgba(8,12,18,.92) 52%,rgba(8,12,18,.25) 78%,transparent)',
+            base: 'linear-gradient(0deg,#080C12 0%,rgba(8,12,18,.85) 26%,rgba(8,12,18,.45) 48%,rgba(8,12,18,.1) 68%,transparent 80%)',
             md: 'linear-gradient(90deg,rgba(8,12,18,.95) 0%,rgba(8,12,18,.7) 38%,transparent 70%),linear-gradient(0deg,#080C12 0%,transparent 40%)',
           },
         }}
@@ -116,9 +116,10 @@ export default function FinalSection() {
               vs {final.rival.short}
             </Box>
           </Heading>
-          <Text mt="22px" fontFamily="condensed" fontSize="15px" fontWeight={600} letterSpacing="0.14em" textTransform="uppercase">
-            <Box as="b" color="brand.amber" fontWeight={600}>{final.date} · {final.time} hs</Box> · {final.venue}, {final.city}
-          </Text>
+          <Flex  flexDirection="column" mt="22px" fontFamily="condensed" fontSize={{base: "10px", md:"15px"}} fontWeight={600} letterSpacing="0.14em" textTransform="uppercase">
+            <Box as="b" color="brand.amber" fontWeight={600}>{final.date} · {final.time} hs</Box>
+            <Box as="span" display={{ base: 'block', md: 'inline' }}>Estadio {final.venue}</Box>
+          </Flex>
         </Box>
         <Box position="relative" zIndex={1} w={{ base: '100%', xl: 'auto' }}>
           <FinalCountdown countdown={countdown} />

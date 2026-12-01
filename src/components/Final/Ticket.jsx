@@ -3,10 +3,6 @@ import { Box, Flex, Text } from '@chakra-ui/react'
 import Crest from './Crest'
 import { pulseSx } from './pulse'
 
-// Entradas de cancha del "Camino a la final".
-// Desktop/tablet: entrada vertical, con el talón abajo. Mobile (base): horizontal, con el talón a la derecha.
-// Las muescas del corte se recortan con una máscara (Chakra no tiene prop para mask, por eso va en sx).
-
 const ACC = 'brand.brown'
 const ACC2 = 'brand.amber'
 const LINE = 'rgba(245,240,232,0.12)'
@@ -180,24 +176,23 @@ export function FinalTicket({ final, club, ownCrest, competition, live = false }
         )}
         <Text fontFamily="heading" fontSize={{ base: '40px', md: '46px' }} lineHeight={1} mt="4px" textTransform="uppercase">Final</Text>
         <Flex align="center" gap="8px" mt={{ base: '6px', md: '18px' }}>
-          <Crest src={ownCrest} code="PLA" display={{ base: 'none', md: 'block' }} />
-          <Text as="i" display={{ base: 'none', md: 'inline' }} fontStyle="normal" fontFamily="condensed" fontSize="11px" fontWeight={600} color="#6b6256">vs</Text>
-          <Crest src={final.rival.crest} code={final.rival.code} size={{ base: '38px', md: '34px' }} />
-          <Text display={{ base: 'block', md: 'none' }} fontFamily="condensed" fontSize="14px" fontWeight={700} letterSpacing="0.06em" textTransform="uppercase">
-            {final.rival.name}
-          </Text>
+          <Crest src={ownCrest} code="PLA" size={{ base: '35px', md: '45px' }} display='block' mt="-4px" />
+          <Text as="i" display='inline' fontStyle="normal" fontFamily="condensed" fontSize="11px" fontWeight={600} color="#6b6256">vs</Text>
+          <Crest src={final.rival.crest} code={final.rival.code} size={{ base: '30px', md: '34px' }} mb="-5px" />
+          
         </Flex>
         <Text display={{ base: 'none', md: 'block' }} fontFamily="condensed" fontSize="14px" fontWeight={700} letterSpacing="0.06em" textTransform="uppercase" mt="10px" minH="32px">
-          {final.rival.name}
+          vs {final.rival.name}
         </Text>
-        <Text display={{ base: 'none', md: 'block' }} fontFamily="heading" fontSize="40px" lineHeight={0.9} color={ACC} mt="12px">
+        <Text display={{ base: 'none', md: 'block' }} fontFamily="heading" fontSize="36px" lineHeight={0.9} color={ACC} mt="12px">
           {competition}
         </Text>
       </Box>
 
       <Stub w="110px" h="92px" light>
-        <Text fontFamily="heading" fontSize={{ base: '20px', md: '26px' }} lineHeight={1} textTransform="uppercase">Entrada a la historia</Text>
-        <Text fontFamily="condensed" fontSize={{ base: '10px', md: '12px' }} fontWeight={600} letterSpacing="0.08em" textTransform="uppercase" color="#4a3a2c" lineHeight={1.25}>
+        <Text fontFamily="heading" display={{base:'inline-block' ,md: 'none'}} fontSize={{ base: '20px', md: '26px' }} lineHeight={1} textTransform="uppercase">Copa Argentina 2026</Text>
+        <Text fontFamily="heading" display={{base: 'none' , md: 'inline-block'}} fontSize={{ base: '20px', md: '26px' }} lineHeight={1} textTransform="uppercase">2026</Text>
+        <Text fontFamily="condensed" fontSize={{ base: '10px',md: '12px' }} fontWeight={600} letterSpacing="0.08em" textTransform="uppercase" color="#4a3a2c" lineHeight={1.25}>
           {final.venue}
         </Text>
       </Stub>
