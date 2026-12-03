@@ -10,7 +10,12 @@ gsap.registerPlugin(ScrollTrigger)
 const MotionBox = motion.create(Box)
 
 const navLinks = [
+<<<<<<< HEAD
   { label: 'Stats',    href: '#stats' },
+=======
+  { label: 'Final',    href: '#final' },
+  { label: 'Estadisticas',    href: '#stats' },
+>>>>>>> 231bbafff82745bdeb520f835bb49ae49f0b1f5c
   { label: 'Videos',   href: '#videos' },
   { label: 'Fotos',    href: '#gallery' },
   { label: 'Prensa',   href: '#press' },
@@ -93,7 +98,7 @@ export default function Navbar({ ready = true }) {
 
         {/* Nav links — desktop */}
         <HStack spacing={8} display={{ base: 'none', md: 'flex' }}>
-          {navLinks.slice(0, 4).map((link) => (
+          {navLinks.filter((l) => l.href !== '#contact').map((link) => (
             <NavAnchor key={link.label} href={link.href}>
               {link.label}
             </NavAnchor>

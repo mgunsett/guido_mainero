@@ -12,6 +12,7 @@ import {
 import { IoMdStats } from "react-icons/io";
 import ledsportsLogo from '../assets/LED.webp'
 import transfermkt from '../assets/transfermkt.webp'
+import cornerFootballLogo from '../assets/corner_logo.webp'
 
 // ── Imágenes del jugador ──────────────────────────────
 import playerImg from '../assets/perfil1.webp'
@@ -22,8 +23,8 @@ import fondoContact from '../assets/fondoContact.webp'
 import videoCover from '../assets/gallery-torneos/Liga Profesional/04-encarando-por-la-derecha.webp'
 // Portadas de los reels (provisorias, de la galería, hasta tener las de cada reel)
 import reelCover1 from '../assets/gallery-torneos/Liga Profesional/05-festejo-con-la-tribuna.webp'
-import reelCover2 from '../assets/gallery-torneos/Copa Libertadores/02-conduccion-a-toda-velocidad.webp'
-import reelCover3 from '../assets/gallery-torneos/Liga Profesional/01-remate-de-chilena.webp'
+import reelCover2 from '../assets/gallery-torneos/Liga Profesional/07-preparando-el-corner.webp'
+import reelCover3 from '../assets/gallery-torneos/Copa Libertadores/02-conduccion-a-toda-velocidad.webp'
 
 
 // ── Logos de clubes ───────────────────────────────────
@@ -34,6 +35,10 @@ import iquiqueGhost from '../assets/escudos/escudo_iquique_ghost.webp' // versi�
 import defensa from '../assets/escudos/escudo_defensa.webp'
 import velez from '../assets/escudos/escudo_velez.webp'
 import instituto from '../assets/escudos/escudo_instituto.webp'
+// Logos de medios (Prensa)
+import logoOle from '../assets/prensa/logo_ole.webp'
+import logoTyc from '../assets/prensa/logo_tyc.webp'
+import logoLibertadores from '../assets/prensa/logo_libertadores.webp'
 // ── Videos ────────────────────────────────────────────
 //import video from '../assets/videos/video_highlight.mp4'
 
@@ -154,36 +159,39 @@ export const playerData = {
   press: [
     {
       media: 'Olé',
-      logo: '',
+      logo: logoOle,
+      logoBg: '#8DC63F', // color de fondo del logo, para que el recuadro no se note
       title: '"Estuve tocado por la varita. No lo podía creer. Fue soñado. Es el premio para un grupo humilde que soñó en grande”',
       date: '01 Jun 2025',
       // Prensa (Zócalo): titular corto, foto de fondo (en blanco y negro) y el dato del recuadro dorado
       headline: 'Estuve tocado por la varita',
       photo: reelCover1,
-      photoPos: '50% 30%',
+      photoPos: '50% 15%',
       stat: '2025',
       statLabel: 'campeón del Apertura',
       url: 'https://www.ole.com.ar/platense/mainero-futbol-heroe-leyenda-ascenso-resiliencia-guido-mainero_0_1VMkwKwLAn.html',
     },
     {
       media: 'TyC Sports',
-      logo: '',
+      logo: logoTyc,
+      logoBg: '#1B1F5E',
       title: 'El héroe del Platense campeón que sueña con jugar en Racing: ”No tengo preferencia por Boca o River”',
       date: '11 Feb 2026',
       headline: 'El héroe del Platense campeón que sueña con jugar en Racing',
-      photo: reelCover3,
-      photoPos: '50% 25%',
+      photo: reelCover2,
+      photoPos: '50% 18%',
       stat: '40',
       statLabel: 'partidos en la temporada',
       url: 'https://www.tycsports.com/racing-club/guido-mainero-platense-campeon-suena-jugar-racing--id712480.html',
     },
     {
       media: 'CONMEBOL Libertadores',
-      logo: '',
+      logo: logoLibertadores,
+      logoBg: '#FFFFFF',
       title: '"Nos propusimos venir a hacer historia. Sabíamos los años que este club llevaba sin perder acá. Pusimos la cara y estuvimos a la altura"',
       date: '21 Abr 2026',
       headline: 'El hombre de los goles importantes',
-      photo: reelCover2,
+      photo: reelCover3,
       photoPos: '50% 35%',
       stat: '5',
       statLabel: 'goles en la temporada',
@@ -217,16 +225,16 @@ export const playerData = {
   // Contacto profesional + representante
   contact: [
     {
-      title: 'Contacto profesional',
+      title: 'Representante Deportivo',
       label: 'Contacto',
-      icon: FaEnvelope,
+      image: cornerFootballLogo,
       handle: 'Corner Football Agency',
       url: 'https://www.instagram.com/cornerfootballagency',
       hoverColor: '#9c755a',
     },
     
     {
-      title: 'Representante',
+      title: 'Representante de Marketing',
       label: 'Agencia',
       image: ledsportsLogo,
       handle: 'LED SPORTS',
