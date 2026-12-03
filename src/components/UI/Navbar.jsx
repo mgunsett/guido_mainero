@@ -10,7 +10,6 @@ gsap.registerPlugin(ScrollTrigger)
 const MotionBox = motion.create(Box)
 
 const navLinks = [
-  { label: 'Final',    href: '#final' },
   { label: 'Stats',    href: '#stats' },
   { label: 'Videos',   href: '#videos' },
   { label: 'Fotos',    href: '#gallery' },
